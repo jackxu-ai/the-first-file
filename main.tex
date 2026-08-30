@@ -1,0 +1,365 @@
+
+
+\documentclass{beamer}
+\usepackage[utf8]{ctex}
+\usepackage{multicol}
+\usetheme{Berkeley}
+
+\title{CUPT基本过程——方法与案例分析}
+\subtitle{The Basic Process of CUPT - Methods and Case Analysis}
+\author{ 许越戈 Jack Xu}
+\institute{西华师范大学}
+\date{\today}
+\AtBeginSection[]{
+    \begin{frame}<beamer>{Outline}
+        \tableofcontents[currentsection,currentsubsection]
+    \end{frame}
+                 }
+\AtBeginSubsection[]{
+    \begin{frame}<beamer>{Outline}
+        \tableofcontents[currentsection,currentsubsection]
+    \end{frame}
+                    }
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Outline} 
+    \tableofcontents
+\end{frame}
+\begin{section}{ 1. 量纲分析 Dimension Analysis}
+\begin{frame}{估计原子弹爆炸能量}
+\begin{columns}
+	\column{.4\textwidth}
+		  \begin{figure}[htb]
+	\centering
+	\includegraphics[width=\linewidth]{屏幕截图 2025-11-08 214130.png}
+        \end{figure}
+		\column{.6\textwidth}
+		\begin{itemize}
+			    \item   过程中涉及什么物理量?
+			    \item   这些物理量间的关系? 
+		        \item   首先是我们需要估算的原子弹爆炸释放的总能量 “E”，然后则是涉及到照片中火球尺寸和序列的火球半径“R”和爆炸事件“t”
+                 \item   联想一下，假如把这个火球放在密度更高的水里爆炸呢？由于水变重了，扩张的速度也会自然而然减少，因此我们还需要考虑周围空气的密度$ \rho $
+  
+		\end{itemize}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{加入量纲分析}
+密度的定义式和量纲为:
+ \begin{equation}
+\rho=\frac{m}{V}=\frac{m}{a^{3}} ；[\rho]=M L^{-3}
+\end{equation}
+能量的定义式和量纲为:
+ \begin{equation}
+E=\frac{1}{2} m v^{2}；[E]=M L^{2} T^{-2}
+\end{equation}
+尝试构造无量纲量:
+ \begin{equation}
+[E]^{n_{1}}[t]^{n_{2}}[R]^{n_{3}}[\rho]^{n_{4}}=M^{0} L^{0} T^{0}
+\end{equation}
+得出关系为:
+ \begin{equation}
+E\rho^{-1} R^{-5} t^{2}=M^{0} L^{0} T^{0}
+\end{equation}
+由于我们已知的信息是爆炸的时间和半径的几个数据点，优先把火球半径提到左边，简单整理过后我们就能得到：
+\begin{equation}
+R \sim\left(\frac{E t^{2}}{\rho}\right)^{\frac{1}{5}} \sim t^{\frac{2}{5}}
+\end{equation}
+\end{frame}
+
+\begin{frame}{数值对比}
+\begin{figure}[htb]
+	\begin{figure}[htb]
+	\centering
+	\includegraphics[width=\linewidth]{屏幕截图 2025-11-08 214337.png}
+\end{figure}
+\end{figure}
+关于这些数据，大家可以简单地用手里的计算器计算一下 ，
+\[\frac{R^{5}}{t^{2}}\] ，就会发现在爆炸发生的前1.5秒中，这个量几乎是一个定值大概在\[7.7\times10^{7}m^{5}/ms^{2}
+\]左右。这也证实了我们前面得到的理论的正确性.直到爆炸的6ms之后这个结论才开始失效。
+\end{frame}
+
+\begin{frame}{结论}
+而在后面几张图中这个半球形开始逐渐向球形转变，并且伴随着能量的散失，因此规律发生了改变.总之能量估计为：
+    \begin{equation}
+E=\frac{\rho R^{5}}{t^{2}}=1.3 \times 7 \times 10^{7} \times 10^{6}=9 \times 10^{13} J
+	\end{equation}
+计算可得“瘦子”爆炸时放出的能量就相当于2.14万吨TNT同时爆炸。这个结果与美国军方公布的数据仅仅相差15％，已经是非常了不起的结果了。
+\end{frame}
+
+
+\begin{frame}{定理}
+
+假设我们的国际单位制下的基本单位有m个分别是需要表示的相关物理量有分别是n个那么很显然，每一个物理量都可以满足条件：
+\begin{equation}
+\left[Q_{i}\right]=\left[P_{1}\right]^{a_{i 1}}\left[P_{2}\right]^{a_{i 2}} 
+\cdots\left[P_{m}\right]^{a_{i m}}
+\end{equation}
+两边取对数：
+\begin{equation}
+\ln \left[Q_{i}\right]=a_{i 1} \ln \left[P_{1}\right]+a_{i 2} \ln \left[P_{2}\right]+\cdots+a_{i m} \ln \left[P_{m}\right]
+\end{equation}
+矩阵形式有：
+\begin{equation}
+\left(\begin{array}{c}
+\ln \left[Q_{1}\right] \\
+\vdots \\
+\ln \left[Q_{n}\right]
+\end{array}\right)=\left(\begin{array}{c}
+a_{11} \cdots a_{1 m} \\
+\vdots \ddots \\
+a_{n 1} \cdots a_{n m}
+\end{array}\right)\left(\begin{array}{c}
+\ln \left[P_{1}\right] \\
+\vdots \\
+\ln \left[P_{m}\right]
+\end{array}\right)
+\end{equation}
+\end{frame}
+
+
+
+\begin{frame}{定理}
+线性代数中赋予了中间这个矩阵一个新的概念叫做“矩阵的秩（Rank）”，它描述的是这个矩阵中用最少的行数进行线性运算能表达其他所有行的信息。例如这个矩阵
+\begin{pmatrix}
+    1 & 0 &1\\
+    0 & 0&1\\
+    1&1&0\\  
+\end{pmatrix}
+ 的秩就是 R=2
+ ，因为不难看出第一行等于第二行加上第三行。而根据我们提到的秩的定义以及众所周知的n元一次方程具有n个解，那么对于上述的变换矩阵，我们能找到的组合数量(用其他的Q表示$ Q_{1} $)就应该是：
+\begin{equation}
+n-k=1 
+\end{equation}
+种组合。
+\end{frame}
+\begin{frame}{单摆的例子}
+
+单摆是大家都很熟悉的例子,其周期T的表达式平常需要解微分方程求得,这里我们用量纲分析采讨论它。在本题中我们选单握的质量m、重力加速g和摆长l为独立变量,此外再考虑周期T和总能量E两个量。我们采用比较正规的方法来分析。把上述各物理量纲列成矩阵如下:
+\begin{table}
+	\centering
+	\begin{tabular}{llllll}
+		  & m & g  & l & T & E  \\
+		M & 1 & 0  & 0 & 0 & 1  \\
+		L & 0 & 1  & 1 & 0 & 2  \\
+		T & 0 & -2 & 0 & 1 & -2
+	\end{tabular}
+	\label{tab:my-table}
+\end{table}
+\begin{equation}    
+\Pi_{1}=T \sqrt{\frac{g}{l}}, \quad 
+\Pi_{1}=\frac{E}{m g l} .
+\end{equation}
+\begin{equation}
+T=\sqrt{\frac{l}{g}} \Phi\left(\frac{E}{m g l}\right)
+\end{equation}   
+\end{frame}
+
+\begin{frame}{水波速度——不满秩的例子}
+影响水面波的因素有二:一是表面张力,促使表面弯曲;二是重力;它促使水面的任何做斜恢复水平。当以上每个单一因素起作用时,波速v与约化波长$ \lambda $的依赖关系。哪个因素对长波起主要作用?哪个因素对短波起主要作用。
+对于水波大家都不陌生，为了通过量纲分析法快速地得到关于波速的正确的关系，我们需要用到的物理量无非就是，需要推导的波速v  ，重力加速度 g ，水波深度h和水波波长$\lambda$ .还是和我们分析一样,我们把每一个物理量的量纲都放在一个表格里。
+\begin{table}[]
+	\centering
+	\begin{tabular}{lllll}
+		  & v  & g  & h & $ \lambda $ \\
+		M & 0  & 0  & 0 & 0          \\
+		L & 1  & 1  & 1 & 1          \\
+		T & -1 & -2 & 0 & 0         
+	\end{tabular}
+
+
+ 
+	\label{tab:my-table}
+\end{table}
+
+    
+\end{frame}
+\begin{frame}{公式构造}
+    不难看出这两种方式分别就是1、$ v^{2}=gh $ 
+ 和2、$ v^{2}=g\lambda $ 
+ ,用一种比较符合直觉和事实的方式把它们两个关系串联起来才能使我们得到正确的结果就能够联想到这两种对应方式可以分别对应水波速度在浅水区（$ \lambda\gg h $ 
+ 水压效应不明显）和深水区($ \lambda\ll h $ 
+ ,水压效应及其明显的)的两种极限形式.
+
+\[
+\begin{equation}
+v=\sqrt{g \lambda} f\left(\frac{h}{\lambda}\right);
+\end{equation}
+$ 
+f\left(\frac{h}{\lambda}\right)$应该满足：
+\begin{equation}
+x \rightarrow \infty ;f(\frac{h}{\lambda}) \rightarrow const
+\end{equation}
+\begin{equation}
+x \rightarrow 0; f(\frac{h}{\lambda}) \rightarrow \sqrt{g\lambda}
+ \end{equation}
+\end{frame}
+\begin{frame}{联系物理}
+\begin{figure}[htb]
+	\centering
+	\includegraphics[width=\linewidth]{屏幕截图 2025-11-09 141639.png}
+\end{figure}
+\begin{equation}
+v=\sqrt{g \lambda} \tanh \left(\frac{h}{\lambda}\right)
+\end{equation}
+\end{frame}
+\begin{frame}{跳出定理——弯矩的例子}
+\begin{columns}
+	\column{.4\textwidth}
+		  \begin{figure}[htb]
+	\centering
+	\includegraphics[width=\linewidth]{屏幕截图 2025-11-09 142112.png}
+\end{figure}
+		\column{.6\textwidth}
+不难发现
+		\begin{equation}
+\begin{array}{c}
+{\left[M_{\text {内 }}\right]=\mathrm{ML}^{2} \mathrm{~T}^{-2},} \\
+{[Y]=\mathrm{ML}^{-1} \mathrm{~T}^{-2},} \\
+
+\Pi_{1}=\frac{M_{\text {内 }}}{Y r^{3}},
+\end{array}
+\end{equation}
+是个无量纲量。另一个无量纲的量就
+\begin{equation}
+\Pi_{2}=r / R;
+L_{\text {内 }}=Y r^{3} \Phi\left(\frac{r}{R}\right),
+\end{equation}
+按胡克定律
+\begin{equation}
+M_{\text {内 }} \propto Y r^{4} / R
+\end{equation}
+\end{columns}
+\end{frame}
+\end{section}
+
+
+\begin{section}{2.数量级估计 Order of magnitude estimation }
+\begin{frame}{估算鸟类的起飞速度}
+为什么鸵鸟作为鸟类却无法飞行？要解决这个问题，就需要我们去估算鸵鸟的起飞速度。还是一样，鸟类的起飞速度对于我们来说并不是一个很直接能够观测的物理量，而鸟类的质量却是很容易测量，要想把这两者通过一个中间量联系在一起，我们可以考虑从力的平衡角度分析。
+
+鸟在起飞时会受到两个力的作用：重力$ G $ 
+ 和空气对鸟的升力 $ f $
+ ，重力 $ G $,空气对鸟的升力和速度的关系：
+ \begin{equation}
+  f=c\rho v^{2}s 
+ \end{equation}
+\begin{equation}
+ f=G 
+ \end{equation}
+\begin{equation}
+ v=\sqrt{\frac{mg}{S\rho}} 
+ \end{equation}
+\end{frame}
+\begin{frame}{结论}
+  根据我们已知的任何鸟类的信息，比如说已知燕子的飞行最低时速是 20$ km/h $
+ ，而鸵鸟的线度是燕子的25倍，根据上面这个式子就可以算出鸵鸟如果想要起飞，则需要的最低飞行时速大致就为 100$ km/h $。
+
+\end{frame}
+\begin{frame}{火箭推进速度的上限}
+    某一个时刻的火箭喷射出了质量为dm 
+ 的化学气体，那么根据动量守恒定律我们可以写出在 
+ t时刻的系统总动量和 
+ t+dt时刻是一样的.
+ \begin{equation}
+ n(t) v(t)=(m(t)+d m)(v(t)+d v)+(-d m)\left(v(t)-v_{p}\right)
+ \end{equation}
+ 其中 $ v_{p} $
+ 指的是火箭喷射气体时的相对速度，化简这个公式之后并且忽略二级小量 
+ ，可以得到
+  \begin{equation}
+-\frac{dm}{m} =\frac{dv}{v_{p}} 
+   \end{equation}
+   对于两边同时做定积分并限制初始条件就可以得到：
+\begin{equation}
+\Delta v=V_{p} \ln \frac{m_{i}}{m_{f}}=v_{p} \ln \frac{1}{\gamma}
+ \end{equation}
+\end{frame}
+
+\begin{frame}{化学燃料推进速度的上限}
+   化学燃料的燃烧，其实是化学键的断裂和再形成的过程，其中涉及到的化学键键能大概就在几个eV的量级,可以推断其燃烧热值大概具有的数量级，查阅资料也很容易得知氢气的燃烧热为 240$ kJ/mol $
+ ,和我们前面的推断相符，结合化学方程式中 
+ 的氢气生成 1mol
+ 的水蒸气，就可以折算出每一千克的氢气燃料放出的化学能为 $ Q=1.3X10^{7}J $
+ 为了估算推进速度的上限我们不妨就假设这些能量能够全部转换为水蒸气喷射出去的机械动能，那么这个速度所带有的动能就应该等于这部分的化学能：
+\begin{equation}
+\frac{1}{2} Mv^{2 }=Q
+ \end{equation}
+\end{frame}
+
+\begin{frame}{结论}
+ 计算可以得到 $ v_{p}<v=\sqrt{2 M Q} \sim 5 \mathrm{~km} / \mathrm{s} $
+ 。从化学的角度来说水是分子量最小的一种燃烧生成物，在这个方程的化学反应下用更少的喷射质量换来更多的动量，他的推进效率也必定是最佳的，因此我们计算出的 v
+ 也能代表喷射速度的上限。
+
+加入我们考虑到的实际情况，方程右边的系数加起来大概的上限也就是3.5 
+ 左右，代入前面的公式所计算得到的速度上限可以被估计为 $ v_{max} <17.5km/s $
+ 。这里同学们就应该注意到一个关键点，那就是我们前面的论述中并没有考虑到任何能量转换效率的问题，实际火箭中这个转换效率保守估计最多也只会有百分之八十。这么算下来我们就会发现，假如采用化学燃料作为火箭的推进手段，达到第三宇宙速度几乎是一件极为勉强的事情，但第二宇宙速度还是可以达到的.
+\end{frame}
+
+\begin{frame}{估算铀-235的临界质量}
+核反应分成两种，分别是核裂变（fission）和核聚变（fussion），原子弹用到的和反应则是裂变，它的核反应方程是:
+\begin{equation}
+{ }_{92}^{235} U+n \rightarrow{ }_{56}^{144} B a+{ }_{36}^{92} K r+2 n+200 M e V
+\end{equation}
+
+上面的核反应方程式中我们可以得知，每一次反应之后中子的数目都会是原来的两倍，也就是从一个变为两个，这就对 
+ 块反应的大小作了限制，这个块状的大小不能过小。为什么？因为每一次核反应都相当于是铀 
+ 和中子发生了一次碰撞，如果这个块状过小就必然会导致反应产生的两个中子被弹出了铀块不进一步进行后续反应，链式反应就没有办法进行下去。能保证这个反应不断进行下去的最小质量我们就把它称作
+ 的临界质量。
+
+
+    
+\end{frame}
+\begin{frame}{背景知识}
+    一点背景材料：一个铀235原子核在被一个热中子 (也就是动能25 meV左右的中子，折算成温度T = EK/kB ≈ 300 K) 轰击时裂变成两个中等大小的原子核。这个过程中大约放出200 MeV，即3.2×10-11 J的能量，同时平均生成2.5个中子。中子的平均自由程 约为6 cm。爆炸当量通常按TNT炸药来计算。1克TNT炸药释放的能量是1千卡，即4.2 kJ。广岛原子弹当量是15000吨TNT，释放的能量为6.3×107 MJ。这相当于2×1024个铀原子发生裂变，即3.3 mol的铀235。也就是说，“小男孩”原子弹中实际发生裂变的铀235，才780 g左右，还不到1 kg。
+
+\end{frame}
+
+\begin{frame}{海森堡估算铀-235的临界质量}
+    \begin{columns}
+	\column{.4\textwidth}
+		    \begin{figure}[htb]
+	\centering
+	\includegraphics[width=0.9\linewidth]{屏幕截图 2025-09-18 225846.png}
+    \caption{Heisenberg(1901-1976)}
+            \end{figure}
+		\column{.6\textwidth}
+		\begin{itemize}
+			    \item   扩散距离\[
+d=\sqrt{N}l,n为反应步数，l=6cm
+\]
+			    \item  反应下每一次反应会平均产生2.5个中子,整个反应的反应次数就是 \[
+log_{2.5}(3.3N_{A})=61
+\]
+\item \[
+d=\sqrt{61}l=46cm
+\]
+
+		\end{itemize}
+	\end{columns}
+\end{frame}
+\begin{frame}{估算铀-235的临界质量}
+    海森堡的估算认为，铀块的临界体积最理想情况下应该是一个球，然后这个球的半径等于在整个反应中种子可能位移的最大值，那么：$ V=\frac{4}{3}\pi d^{3}=400dm^{3} $
+ ,再乘铀块密度 19g/cm3
+ 就完成了海森堡对于 
+ 临界质量的估算为7.6顿 
+ 。
+
+ 很显然海森堡的估算模型似乎过于保守了，在我们前面的论述中都默认了这个临界体积需要保证每一个产生的中子都不会跑出铀块。一个星期以后，海森伯意识到了自己的错误。他的错误在于忘了裂变反应是中子增殖的。在他的估算中，铀块要大到可以容纳反应中 释放的所有中子，但这是不必要 的。在每一步反应中，只要有平均多于一个中子留在铀块内，比如1.1 个，链式反应仍然可以继续
+\end{frame}
+
+\end{section}
+
+\begin{frame}
+ \Huge{\textbf{THANK YOU FOR YOUR LISTENING！}}
+\end{frame}
+
+\end{section}
+\end{document}
+
+
